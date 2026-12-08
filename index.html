@@ -434,6 +434,40 @@
 
     }
 
+  
+    /* Acesso incorporado: somente o ambiente Centralce é aceito. */
+    .frame-blocked {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      padding: 32px 22px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #f4f1e8;
+      color: #29251f;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .frame-blocked-card {
+      width: min(100%, 520px);
+      padding: 38px 30px;
+      background: #fffdf8;
+      border: 1px solid #d8d0c1;
+      border-radius: 8px;
+    }
+    .frame-blocked h1 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      font-weight: normal;
+      letter-spacing: 0;
+    }
+    .frame-blocked p {
+      margin: 0;
+      color: #625b50;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
   </style>
 
 </head>
@@ -772,6 +806,39 @@
   </script>
 
 
+
+  <section id="frameBlocked" class="frame-blocked" role="alert" aria-live="polite">
+    <div class="frame-blocked-card">
+      <div class="ornamento" aria-hidden="true">❦</div>
+      <h1>Acesso não autorizado</h1>
+      <p>O Portalce não pode ser exibido dentro desta página. Para utilizá-lo, abra-o diretamente ou acesse-o pela Centralce.</p>
+    </div>
+  </section>
+
+  <script>
+    (function protegerIncorporacao() {
+      // Acesso direto continua permitido. Dentro de um frame, exige a identificação da Centralce.
+      if (window.self === window.top) return;
+
+      let autorizado = false;
+      const prazo = window.setTimeout(() => {
+        if (autorizado) return;
+        document.querySelector(".pagina").style.display = "none";
+        document.getElementById("frameBlocked").style.display = "flex";
+        document.title = "Acesso não autorizado — Portalce";
+      }, 1800);
+
+      window.addEventListener("message", event => {
+        if (event.source !== window.parent) return;
+        if (event.origin !== "https://script.google.com") return;
+        if (!event.data || event.data.type !== "CENTRALCE_EMBED_AUTH" ||
+            event.data.application !== "Centralce" || event.data.version !== 1) return;
+
+        autorizado = true;
+        window.clearTimeout(prazo);
+      });
+    })();
+  </script>
 </body>
 
 </html>
