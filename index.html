@@ -832,7 +832,9 @@
         if (event.source !== window.parent) return;
         const origem = new URL(event.origin);
         const origemGoogleAppsScript = origem.origin === "https://script.google.com" ||
-          (origem.protocol === "https:" && origem.hostname.endsWith(".script.googleusercontent.com"));
+          (origem.protocol === "https:" &&
+            (origem.hostname === "script.googleusercontent.com" ||
+             origem.hostname.endsWith(".script.googleusercontent.com")));
         if (!origemGoogleAppsScript) return;
         if (!event.data || event.data.type !== "CENTRALCE_EMBED_AUTH" ||
             event.data.application !== "Centralce" || event.data.version !== 1) return;
