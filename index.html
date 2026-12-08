@@ -830,7 +830,7 @@
 
       window.addEventListener("message", event => {
         if (event.source !== window.parent) return;
-        if (event.origin !== "https://script.google.com") return;
+        if (!["https://script.google.com", "https://script.googleusercontent.com"].includes(event.origin)) return;
         if (!event.data || event.data.type !== "CENTRALCE_EMBED_AUTH" ||
             event.data.application !== "Centralce" || event.data.version !== 1) return;
 
