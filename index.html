@@ -741,6 +741,18 @@
 
   <script>
 
+    // A Centralce pode solicitar a abertura do Nexus por esta rota.
+    // O próprio Portalce navega para o Apps Script, reproduzindo o
+    // comportamento do link que já funciona dentro do iframe.
+    (function encaminharNexusSolicitado() {
+      const parametros = new URLSearchParams(window.location.search);
+      if (parametros.get("abrir") === "nexus") {
+        window.location.replace(
+          "https://script.google.com/a/macros/mosteirodasantacruz.org.br/s/AKfycbwWTR1nEPrEHvjxFgkRZh3fGpdgltIHOvshwMxiN6teeqqDJ1VRhqYJe3oFRonDZ_E/exec"
+        );
+      }
+    })();
+
     function enviarFeedback() {
 
       const mensagem =
